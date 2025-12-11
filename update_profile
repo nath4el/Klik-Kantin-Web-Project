@@ -1,0 +1,60 @@
+<?php
+session_start();
+require_once 'db.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$user_id = $_SESSION['user_id'];
+
+if (isset($_POST['upload_photo'])) {
+    if (!empty($_FILES['profile_pic']['name'])) {
+        $target_dir = "uploads/profile/";
+        if (!is_dir($target_dir)) mkdir($target_dir, 0755, true);
+        $ext = pathinfo($_FILES['profile_pic']['name'], PATHINFO_EXTENSION);
+        $filename = time() . '.' . $ext;
+        if (move_uploaded_file($_FILES['profile_pic']['tmp_name'], $target_dir . $filename)) {
+            $stmt = $conn->prepare("UPDATE users SET profile_pic = ? WHERE id = ?");
+            $stmt->bind_param("si", $filename, $user_id);
+            $stmt->execute();
+            $stmt->close();
+            $_SESSION['profile_pic'] = $filename;
+            header("Location: profile.php?success=Foto profil berhasil diubah!");
+            exit();
+        } else {
+            header("Location: profile.php?error=Gagal upload foto!");
+            exit();
+        }
+    }
+}
+
+// Ganti Password
+if (isset($_POST['change_password'])) {
+    $old = $_POST['old_password'];
+    $new = $_POST['new_password'];
+    $confirm = $_POST['confirm_password'];
+
+    $current = $conn->query("SELECT password FROM users WHERE id = $user_id")->fetch_assoc()['password'];
+
+    if (!password_verify($old, $current)) {
+        header("Location: profile.php?error=Password lama salah!");
+        exit();
+    } elseif ($new !== $confirm) {
+        header("Location: profile.php?error=Konfirmasi password tidak cocok!");
+        exit();
+    } elseif (strlen($new) < 6) {
+        header("Location: profile.php?error=Password minimal 6 karakter!");
+        exit();
+    } else {
+        $hashed = password_hash($new, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("UPDATE users SET password = ? WHERE id = ?");
+        $stmt->bind_param("si", $hashed, $user_id);
+        $stmt->execute();
+        $stmt->close();
+        header("Location: profile.php?success=Password berhasil diubah!");
+        exit();
+    }
+}
+?>

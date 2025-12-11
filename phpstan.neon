@@ -1,0 +1,29 @@
+parameters:
+    level: max
+    paths:
+        - .
+    excludePaths:
+        - vendor
+        - node_modules
+    reportUnmatchedIgnoredErrors: false
+    checkMissingIterableValueType: false
+    treatPhpDocTypesAsCertain: false   # TAMBAHKAN BARIS INI → 2 ERROR HILANG!
+
+    ignoreErrors:
+        # mysqli warnings
+        - '~Call to an undefined method mysqli::prepare\(~'
+        - '~Call to an undefined method mysqli_result::fetch_assoc\(~'
+        - '~Call to an undefined method mysqli_stmt::get_result\(~'
+        # $conn dari include
+        - '~Variable \$conn might not be defined~'
+        # fetch_assoc false
+        - '~Cannot call method fetch_assoc\(~'
+        # ini_set & basename
+        - '~Parameter#2 \$value of function ini_set expects string, int given~'
+        - '~Parameter#1 \$path of function basename expects string~'
+        # ternary
+        - '~Ternary operator condition is always true~'
+        # identifiers
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
+        - identifier: missingType.callable

@@ -1,0 +1,31 @@
+{
+    "name": "klik-kantin/app",
+    "description": "Aplikasi Kantin Sederhana - PHP Native + MySQL",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nama Kamu",
+            "email": "emailkamu@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {},
+    "require-dev": {
+        "phpstan/phpstan": "^1.10.50",
+        "friendsofphp/php-cs-fixer": "^3.64"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "analyse": "& \"D:\\\\Program\\\\xampp\\\\php\\\\php.exe\" vendor/bin/phpstan analyse --memory-limit=2G",
+        "analyse-max": "& \"D:\\\\Program\\\\xampp\\\\php\\\\php.exe\" vendor/bin/phpstan analyse --memory-limit=2G -l max",
+        "fix": "& \"D:\\\\Program\\\\xampp\\\\php\\\\php.exe\" vendor/bin/php-cs-fixer fix --allow-risky=yes",
+        "check": "& \"D:\\\\Program\\\\xampp\\\\php\\\\php.exe\" vendor/bin/php-cs-fixer fix --dry-run --diff"
+    }
+}
